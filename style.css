@@ -69,11 +69,19 @@ body {
     width: 100%;
     padding: 10px 20px;
     box-sizing: border-box;
+    color: #ffffff;          
+    font-size: 0.95rem;      
+    caret-color: #63b3ed;
 }
 
 .search-box input:focus {
     border: 1px solid rgba(255, 255, 255, 0.2);
     outline: none;
+}
+
+.search-box input::placeholder {
+    color: #718096;
+    opacity: 1;
 }
 
 .dashboard-grid {
