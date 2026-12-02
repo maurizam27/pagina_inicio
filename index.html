@@ -169,62 +169,61 @@
 
     <script src="script.js"></script>
     <script>
-    const japaneseBank = [
-        // Kanjis fundamentales N5 / Cultura
-        { word: "道", reading: "みち (michi)", meaning: "Camino / Vía / Sendero" },
-        { word: "学ぶ", reading: "まなぶ (manabu)", meaning: "Estudiar / Aprender" },
-        { word: "時間", reading: "じかん (jikan)", meaning: "Tiempo / Hora" },
-        { word: "今日", reading: "きょう (kyō)", meaning: "Hoy" },
-        { word: "明日", reading: "あした (ashita)", meaning: "Mañana" },
-        { word: "水", reading: "みず (mizu)", meaning: "Agua" },
-        { word: "火", reading: "ひ (hi)", meaning: "Fuego" },
-        { word: "山", reading: "やま (yama)", meaning: "Montaña" },
-        { word: "川", reading: "かわ (kawa)", meaning: "Río" },
-        { word: "人", reading: "ひと (hito)", meaning: "Persona" },
-        { word: "日本", reading: "にほん (nihon)", meaning: "Japón" },
-        { word: "本", reading: "ほん (hon)", meaning: "Libro / Origen" },
-        
-        // Vocabulario A1 (práctica de hiragana, dakuten, yōon y chōon)
-        { word: "べんきょう", reading: "benkyō", meaning: "Estudio" },
-        { word: "しゅくだい", reading: "shukudai", meaning: "Tarea / Deberes" },
-        { word: "がっこう", reading: "gakkō", meaning: "Escuela / Universidad" },
-        { word: "せんせい", reading: "sensei", meaning: "Profesor / Maestro" },
-        { word: "がくせい", reading: "gakusei", meaning: "Estudiante" },
-        { word: "ともだち", reading: "tomodachi", meaning: "Amigo" },
-        { word: "たべもの", reading: "tabemono", meaning: "Comida" },
-        { word: "のみもの", reading: "nomimono", meaning: "Bebida" },
-        { word: "でんしゃ", reading: "densha", meaning: "Tren" },
-        { word: "じしょ", reading: "jisho", meaning: "Diccionario" },
-        { word: "りょこう", reading: "ryokō", meaning: "Viaje" },
-        { word: "しごと", reading: "shigoto", meaning: "Trabajo" },
-        { word: "おんがく", reading: "ongaku", meaning: "Música" },
-        { word: "えいが", reading: "eiga", meaning: "Película" },
-        { word: "げんき", reading: "genki", meaning: "Con energía / Saludable" },
-        { word: "だいじょうぶ", reading: "daijōbu", meaning: "Estar bien / No hay problema" }
+    const fallbackBank = [
+        { word: "道", reading: "みち (michi)", meaning: "Camino / Vía / Sendero", level: "N5" },
+        { word: "学ぶ", reading: "まなぶ (manabu)", meaning: "Estudiar / Aprender", level: "N5" },
+        { word: "時間", reading: "じかん (jikan)", meaning: "Tiempo / Hora", level: "N5" },
+        { word: "今日", reading: "きょう (kyō)", meaning: "Hoy", level: "N5" },
+        { word: "明日", reading: "あした (ashita)", meaning: "Mañana", level: "N5" },
+        { word: "べんきょう", reading: "benkyō", meaning: "Estudio", level: "N5" },
+        { word: "でんしゃ", reading: "densha", meaning: "Tren", level: "N5" },
+        { word: "りょこう", reading: "ryokō", meaning: "Viaje", level: "N5" },
+        { word: "だいじょうぶ", reading: "daijōbu", meaning: "Estar bien / No hay problema", level: "N5" }
     ];
 
-    let currentJpIndex = -1;
-
-    function nextJapaneseItem() {
-        let newIndex;
-        do {
-            newIndex = Math.floor(Math.random() * japaneseBank.length);
-        } while (newIndex === currentJpIndex && japaneseBank.length > 1);
-        
-        currentJpIndex = newIndex;
-        const item = japaneseBank[currentJpIndex];
-        
+    function renderJapaneseCard(word, reading, meaning, level) {
         const wordEl = document.getElementById('jp-word');
-        wordEl.innerText = item.word;
+        wordEl.innerText = word;
         
-        // Ajusta el tamaño automáticamente si es una palabra larga en hiragana vs un kanji solo
-        wordEl.style.fontSize = item.word.length > 2 ? '2.2rem' : '3.4rem';
-        
-        document.getElementById('jp-reading').innerText = item.reading;
-        document.getElementById('jp-meaning').innerText = item.meaning;
+        if (word.length <= 2) {
+            wordEl.style.fontSize = '3.4rem';
+        } else if (word.length <= 4) {
+            wordEl.style.fontSize = '2.5rem';
+        } else {
+            wordEl.style.fontSize = '2rem';
+        }
+
+        document.getElementById('jp-reading').innerText = reading;
+        // Muestra el significado junto con su etiqueta de nivel JLPT
+        document.getElementById('jp-meaning').innerText = level ? `${meaning} · [N${level}]` : meaning;
     }
 
-    // Cargar una palabra al abrir el dashboard
+    async function nextJapaneseItem() {
+        const btnIcon = document.querySelector('.jp-next-btn i');
+        if (btnIcon) btnIcon.classList.add('bx-spin');
+
+        try {
+            // Sin el parámetro ?level=5, devuelve aleatoriamente palabras de todos los niveles (N5 a N1)
+            const response = await fetch('https://jlpt-vocab-api.vercel.app/api/words/random');
+            
+            if (!response.ok) throw new Error('Error en la respuesta de la API');
+            
+            const data = await response.json();
+            
+            const readingText = (data.furigana && data.furigana !== data.word) 
+                ? `${data.furigana} (${data.romaji})` 
+                : data.romaji;
+
+            renderJapaneseCard(data.word, readingText, data.meaning, data.level);
+
+        } catch (error) {
+            const randomLocal = fallbackBank[Math.floor(Math.random() * fallbackBank.length)];
+            renderJapaneseCard(randomLocal.word, randomLocal.reading, randomLocal.meaning, randomLocal.level.replace('N', ''));
+        } finally {
+            if (btnIcon) btnIcon.classList.remove('bx-spin');
+        }
+    }
+
     nextJapaneseItem();
 </script>
 </body>
