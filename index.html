@@ -39,19 +39,17 @@
     </div>
 </section>
 
-            <section class="card widget-pomodoro">
-    <h3><i class='bx bx-timer'></i> Pomodoro</h3>
-    <div class="pomodoro-container">
-        <div id="timer-display" class="timer-text">50:00</div>
-        
-        <div class="pomodoro-controls">
-            <button onclick="startTimer()" id="play-btn">
-                <i class='bx bx-play'></i>
-            </button>
-            <button onclick="resetTimer()" id="reset-btn">
-                <i class='bx bx-reset'></i>
-            </button>
-        </div>
+            <section class="card widget-japanese">
+    <div class="jp-header">
+        <h3><i class='bx bx-book-open'></i> Japonés</h3>
+        <button onclick="nextJapaneseItem()" class="jp-next-btn" title="Siguiente">
+            <i class='bx bx-refresh'></i>
+        </button>
+    </div>
+    <div class="jp-content">
+        <div id="jp-word" class="jp-main-text">道</div>
+        <div id="jp-reading" class="jp-reading">みち (michi)</div>
+        <div id="jp-meaning" class="jp-meaning">Camino / Vía</div>
     </div>
 </section>
 
@@ -160,8 +158,8 @@
                         <span class="tooltip-text">Gasto$</span>
                     </a>
                     <a href="https://drive.google.com/drive/u/0/my-drive" target="_blank" class="tooltip-link">
-                        <img src="drive.svg" alt="M & M">
-                        <span class="tooltip-text">M & M</span>
+                        <img src="drive.svg" alt="Drive Mau">
+                        <span class="tooltip-text">Drive Mau</span>
                     </a>
                 </div>
             </section>
