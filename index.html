@@ -169,41 +169,63 @@
 
     <script src="script.js"></script>
     <script>
-    let timer;
-    let isRunning = false;
-    let timeLeft = 50 * 60;
+    const japaneseBank = [
+        // Kanjis fundamentales N5 / Cultura
+        { word: "道", reading: "みち (michi)", meaning: "Camino / Vía / Sendero" },
+        { word: "学ぶ", reading: "まなぶ (manabu)", meaning: "Estudiar / Aprender" },
+        { word: "時間", reading: "じかん (jikan)", meaning: "Tiempo / Hora" },
+        { word: "今日", reading: "きょう (kyō)", meaning: "Hoy" },
+        { word: "明日", reading: "あした (ashita)", meaning: "Mañana" },
+        { word: "水", reading: "みず (mizu)", meaning: "Agua" },
+        { word: "火", reading: "ひ (hi)", meaning: "Fuego" },
+        { word: "山", reading: "やま (yama)", meaning: "Montaña" },
+        { word: "川", reading: "かわ (kawa)", meaning: "Río" },
+        { word: "人", reading: "ひと (hito)", meaning: "Persona" },
+        { word: "日本", reading: "にほん (nihon)", meaning: "Japón" },
+        { word: "本", reading: "ほん (hon)", meaning: "Libro / Origen" },
+        
+        // Vocabulario A1 (práctica de hiragana, dakuten, yōon y chōon)
+        { word: "べんきょう", reading: "benkyō", meaning: "Estudio" },
+        { word: "しゅくだい", reading: "shukudai", meaning: "Tarea / Deberes" },
+        { word: "がっこう", reading: "gakkō", meaning: "Escuela / Universidad" },
+        { word: "せんせい", reading: "sensei", meaning: "Profesor / Maestro" },
+        { word: "がくせい", reading: "gakusei", meaning: "Estudiante" },
+        { word: "ともだち", reading: "tomodachi", meaning: "Amigo" },
+        { word: "たべもの", reading: "tabemono", meaning: "Comida" },
+        { word: "のみもの", reading: "nomimono", meaning: "Bebida" },
+        { word: "でんしゃ", reading: "densha", meaning: "Tren" },
+        { word: "じしょ", reading: "jisho", meaning: "Diccionario" },
+        { word: "りょこう", reading: "ryokō", meaning: "Viaje" },
+        { word: "しごと", reading: "shigoto", meaning: "Trabajo" },
+        { word: "おんがく", reading: "ongaku", meaning: "Música" },
+        { word: "えいが", reading: "eiga", meaning: "Película" },
+        { word: "げんき", reading: "genki", meaning: "Con energía / Saludable" },
+        { word: "だいじょうぶ", reading: "daijōbu", meaning: "Estar bien / No hay problema" }
+    ];
 
-    function updateDisplay() {
-        let minutes = Math.floor(timeLeft / 60);
-        let seconds = timeLeft % 60;
-        document.getElementById('timer-display').innerText = 
-            `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    let currentJpIndex = -1;
+
+    function nextJapaneseItem() {
+        let newIndex;
+        do {
+            newIndex = Math.floor(Math.random() * japaneseBank.length);
+        } while (newIndex === currentJpIndex && japaneseBank.length > 1);
+        
+        currentJpIndex = newIndex;
+        const item = japaneseBank[currentJpIndex];
+        
+        const wordEl = document.getElementById('jp-word');
+        wordEl.innerText = item.word;
+        
+        // Ajusta el tamaño automáticamente si es una palabra larga en hiragana vs un kanji solo
+        wordEl.style.fontSize = item.word.length > 2 ? '2.2rem' : '3.4rem';
+        
+        document.getElementById('jp-reading').innerText = item.reading;
+        document.getElementById('jp-meaning').innerText = item.meaning;
     }
 
-    function startTimer() {
-    if (!isRunning) {
-        isRunning = true;
-        document.getElementById('timer-display').style.color = '#63b3ed'; 
-        timer = setInterval(() => {
-            if (timeLeft > 0) {
-                timeLeft--;
-                updateDisplay();
-            } else {
-                clearInterval(timer);
-                isRunning = false;
-                document.getElementById('timer-display').style.color = '#e2e8f0';
-                alert("¡Tiempo cumplido!");
-            }
-        }, 1000);
-    }
-}
-
-    function resetTimer() {
-        clearInterval(timer);
-        isRunning = false;
-        timeLeft = 50 * 60;
-        updateDisplay();
-    }
+    // Cargar una palabra al abrir el dashboard
+    nextJapaneseItem();
 </script>
 </body>
 </html>
