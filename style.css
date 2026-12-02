@@ -61,15 +61,15 @@ body {
 }
 
 .search-box input {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 20px !important;
     backdrop-filter: blur(16px);
     transition: border-color 0.3s ease;
     width: 100%;
     padding: 10px 20px;
     box-sizing: border-box;
-    color: #ffffff;          
+    color: #ffffff !important;          
     font-size: 0.95rem;      
     caret-color: #63b3ed;
 }
